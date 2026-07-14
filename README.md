@@ -1,6 +1,6 @@
-# Hand DJ 🎵✋💡
+# Hand DJ
 
-Control your music AND your Govee smart light strip with hand gestures through your webcam. Left hand runs the music, right hand runs the lights.
+Controls music and Govee smart light strip with hand gestures through your webcam. Left hand runs the music, right hand runs the lights.
 
 ## Gestures
 
@@ -14,9 +14,9 @@ Control your music AND your Govee smart light strip with hand gestures through y
 | 🤏 Pinch + move up/down | **right** | Light brightness |
 | 🤟 Three fingers | **right** | Light on / off |
 
-**Freeze mode** is for dancing: hold a V sign about a second until the red FROZEN banner appears, boogie freely, then hold the V again to unlock. A progress bar shows the hold filling up.
+Freeze mode - hold a V sign for asecond until the red FROZEN banner appears - hold the V again to unlock. A progress bar shows.
 
-**Swipes**: make a fist first ("grab" the track), then flick it sideways like you're throwing it away. Deliberate and fast — slow drifts won't trigger.
+Swipes - make a fist  then flick it sideways - deliberate and fast.
 
 ## Setup
 
@@ -32,10 +32,11 @@ Note: mediapipe is pinned to 0.10.21 — newer versions removed the API this pro
 
 ## Light setup (Govee H617C, Bluetooth-only)
 
-Your H617C has no WiFi chip, so it never shows up in Govee's cloud API — that's expected. This project talks to it directly over Bluetooth instead, no API key needed.
+The H617C has no WiFi chip -  it never shows up in Govee's cloud APIcted. 
+This project Bluetooth only with no API key.
 
 1. Make sure the light is powered on.
-2. Close the Govee Home app on your phone (or turn its Bluetooth off) — only one device can hold the connection at a time.
+2. Close the Govee Home app on your phone or turn its Bluetooth off as only one device can hold the connection at a time.
 3. Turn on your Mac's Bluetooth.
 4. Test it standalone first:
    ```bash
@@ -93,9 +94,3 @@ And in `gestures.py`: `EXTENDED_RATIO`, `PINCH_THRESHOLD` for pose strictness.
 1. MediaPipe tracks up to two hands and labels each Left/Right.
 2. `gestures.py` classifies poses per hand, a `SwipeDetector` watches wrist motion over time for flicks, and a `HoldToToggle` powers the freeze gesture.
 3. `music_control.py` presses OS media keys. `lights_control.py` connects directly over Bluetooth Low Energy and writes raw command packets to the light's GATT characteristic, with a background thread throttling brightness updates.
-
-## Ideas to extend it
-
-- Right-hand swipe = change light **color** (needs a color command packet, similar structure to brightness)
-- MIDI output (`mido` + virtual port) to control real DJ software
-- Beat detection so lights pulse with the music automatically
