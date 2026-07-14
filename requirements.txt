@@ -1,0 +1,12 @@
+# Hand tracking - PINNED to 0.10.21: newer versions (0.10.31+) removed
+# the mp.solutions API that this project uses.
+mediapipe==0.10.21
+
+# OpenCV build matching what MediaPipe uses
+opencv-contrib-python>=4.8
+
+# Sends media key presses to the OS
+pynput>=1.7.6
+
+# Talks directly to the Bluetooth-only Govee light (e.g. H617C)
+bleak>=0.21
